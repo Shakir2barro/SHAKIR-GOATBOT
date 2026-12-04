@@ -1,0 +1,12 @@
+
+const { handleMessage } = require("../messageHandler");
+
+module.exports = {
+  name: "message",
+
+  async run(event, api) {
+    if (!event || event.type !== "message") return;
+
+    await handleMessage(event, api);
+  }
+};

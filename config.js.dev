@@ -1,0 +1,14 @@
+
+const config = {
+  botName: "SHAKIR GOATBOT",
+  ownerName: "BARRO SHAKIR",
+  creator: "ᏝᏬᏨᎥᎰᎬᏒ ᎷᎾᏒᏁᎨᏁᎶᏕᎿᎯᏒ",
+  prefix: "+",
+  language: "fr",
+  timezone: "Africa/Ouagadougou",
+  version: "1.0.0",
+  admins: [],
+  maintenance: false
+};
+
+module.exports = config;

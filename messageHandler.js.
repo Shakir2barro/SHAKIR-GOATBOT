@@ -1,0 +1,42 @@
+
+const config = require("./config.dev.js");
+const { getCommand } = require("./commandHandler");
+
+async function handleMessage(event, api) {
+  if (!event || !event.body) return;
+
+  const body = event.body.trim();
+  const prefix = config.prefix;
+
+  if (!body.startsWith(prefix)) return;
+
+  const args = body.slice(prefix.length).trim().split(/\s+/);
+  const commandName = args.shift().toLowerCase();
+
+  if (!commandName) return;
+
+  const command = getCommand(commandName);
+
+  if (!command) {
+    return api.sendMessage(
+      `❌ Commande inconnue : ${commandName}`,
+      event.threadID
+    );
+  }
+
+  try {
+    await command.run({
+      api,
+      event,
+      args
+    });
+  } catch (error) {
+    console.error(error);
+    api.sendMessage(
+      "❌ Une erreur est survenue pendant l'exécution.",
+      event.threadID
+    );
+  }
+}
+
+module.exports = { handleMessage };

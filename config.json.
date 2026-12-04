@@ -1,0 +1,12 @@
+{
+  "botName": "SHAKIR GOATBOT",
+  "ownerName": "BARRO SHAKIR",
+  "author": "Lucifer Morningstar",
+  "prefix": ".",
+  "version": "1.0.0",
+  "language": "fr",
+  "adminBot": [],
+  "admin": [],
+  "cooldowns": 3,
+  "maintenance": false
+}

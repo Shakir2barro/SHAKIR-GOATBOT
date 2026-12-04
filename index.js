@@ -1,27 +1,28 @@
 
-const axios = require("axios");
-const fs = require("fs-extra");
+require("dotenv").config();
 
-global.botName = "SHAKIR GOATBOT";
-global.creator = "ᏝᏬᏨᎥᎰᎬᏒ ᎷᎾᏒᏁᎨᏁᎶᏕᎿᎯᏒ";
+const config = require("./config.dev.js");
+const { loadCommands } = require("./commandHandler");
+const { handleMessage } = require("./messageHandler");
 
-console.log(`
-╔══════════════════════════════════╗
-║                                  ║
-║       🔥 SHAKIR GOATBOT 🔥       ║
-║                                  ║
-║       Lucifer Morningstar        ║
-║                                  ║
-╚══════════════════════════════════╝
-`);
+console.log("╔════════════════════════════════╗");
+console.log("       SHAKIR GOATBOT");
+console.log("     LUCIFER MORNINGSTAR");
+console.log("╚════════════════════════════════╝");
 
-console.log("Bot en préparation...");
-console.log("Créateur : " + global.creator);
+console.log("⚡ Initialisation du bot...");
 
-async function startBot() {
-  console.log("SHAKIR GOATBOT est prêt pour sa configuration.");
-}
+loadCommands();
 
-startBot().catch(error => {
-  console.error("Erreur :", error.message);
+console.log("✅ Configuration chargée.");
+console.log("👑 Préfixe :", config.prefix);
+console.log("🌍 Langue :", config.language);
+console.log("⏳ En attente du moteur Messenger...");
+
+process.on("unhandledRejection", error => {
+  console.error("Erreur :", error);
+});
+
+process.on("uncaughtException", error => {
+  console.error("Erreur critique :", error);
 });

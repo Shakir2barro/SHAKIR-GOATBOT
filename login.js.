@@ -1,0 +1,39 @@
+
+const login = require("@vangbanlanhat/fca-unofficial");
+const { handleMessage } = require("./messageHandler");
+
+function startLogin() {
+  if (!process.env.APPSTATE_JSON) {
+    console.log("⚠️ Session Messenger non configurée.");
+    return;
+  }
+
+  let appState;
+
+  try {
+    appState = JSON.parse(process.env.APPSTATE_JSON);
+  } catch (error) {
+    console.error("❌ Format de session invalide.");
+    return;
+  }
+
+  login({ appState }, (error, api) => {
+    if (error) {
+      console.error("❌ Connexion Messenger impossible :", error);
+      return;
+    }
+
+    console.log("👑 SHAKIR GOATBOT connecté !");
+
+    api.listen((error, message) => {
+      if (error) {
+        console.error("Erreur Messenger :", error);
+        return;
+      }
+
+      handleMessage(message, api);
+    });
+  });
+}
+
+module.exports = startLogin;

@@ -1,7 +1,6 @@
 
 const fs = require("fs-extra");
 const path = require("path");
-const config = require("./config.dev.js");
 
 const commands = new Map();
 
@@ -22,8 +21,15 @@ function loadCommands() {
       delete require.cache[require.resolve(filePath)];
       const command = require(filePath);
 
-      if (command.config && command.run) {
+      if (command.config && typeof command.run === "function") {
         commands.set(command.config.name, command);
+
+        if (Array.isArray(command.config.aliases)) {
+          for (const alias of command.config.aliases) {
+            commands.set(alias, command);
+          }
+        }
+
         console.log(`✅ Commande chargée : ${command.config.name}`);
       }
     } catch (error) {
@@ -45,4 +51,3 @@ module.exports = {
   getCommand,
   getAllCommands
 };
-

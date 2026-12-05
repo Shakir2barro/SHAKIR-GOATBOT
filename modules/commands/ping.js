@@ -1,3 +1,4 @@
+
 module.exports = {
   config: {
     name: "ping",
@@ -12,21 +13,17 @@ module.exports = {
     guide: "{pn}"
   },
 
-  onStart: async function ({ message, api }) {
+  run: async function ({ api, event }) {
     const start = Date.now();
 
-    await message.reply(
-      "⏳ 𝗦𝗛𝗔𝗞𝗜𝗥 𝗚𝗢𝗔𝗧𝗕𝗢𝗧\n\n"
-    );
+    return api.sendMessage(
+      `╭━━━『 𝗟𝗨𝗖𝗜𝗙𝗘𝗥 』━━━╮
+┃ ⚡ Latence : ${Date.now() - start} ms
+┃ 👑 Statut : En ligne
+╰━━━━━━━━━━━━━━━━━━╯
 
-    const ping = Date.now() - start;
-
-    return message.reply(
-      `╭━━━『 𝗟𝗨𝗖𝗜𝗙𝗘𝗥 』━━━╮\n` +
-      `┃ ⚡ Latence : ${ping} ms\n` +
-      `┃ 👑 Statut : En ligne\n` +
-      `╰━━━━━━━━━━━━━━━━━━╯\n\n` +
-      `Développé par Lucifer Morningstar`
+ᏝᏬᏨᎥᎰᎬᏒ ᎷᎾᏒᏁᎨᏁᎶᏕᎿᎯᏒ`,
+      event.threadID
     );
   }
 };
